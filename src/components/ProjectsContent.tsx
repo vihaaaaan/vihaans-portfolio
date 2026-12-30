@@ -29,9 +29,10 @@ export function ProjectsContent({ current, prev }: ProjectsContentProps) {
 
   return (
     <>
-      <div className="mx-auto mt-3 grid w-full max-w-[620px] grid-cols-1 gap-2 lowercase sm:grid-cols-3">
+      {/* Three-up grid built with flex so a row that isn't full stays centered. */}
+      <div className="mx-auto mt-3 flex w-full max-w-[620px] flex-wrap justify-center gap-2 lowercase">
         {projects.map((project, index) => (
-          <div key={`${project.name}-${index}`}>
+          <div key={`${project.name}-${index}`} className="w-full sm:w-[calc((100%-1rem)/3)]">
             <ProjectCard
               {...project}
               revealDelay={revealDelay(index)}
@@ -40,7 +41,7 @@ export function ProjectsContent({ current, prev }: ProjectsContentProps) {
           </div>
         ))}
 
-        <div className="mt-6 sm:col-span-3">
+        <div className="mt-6 w-full">
           <GitHubActivity revealDelay={revealDelay(projects.length)} />
         </div>
       </div>
